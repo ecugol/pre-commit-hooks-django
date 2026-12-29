@@ -7,15 +7,15 @@
     pass_filenames: false
 -   id: check-unapplied-migrations
     name: Check unapplied migrations with manage.py migrate --check
-    entry: sh -c 'python `find . -name "manage.py"` migrate --check'
+    entry: hooks/run_manage_py.sh migrate --check
     pass_filenames: false
-    language: system
+    language: script
     always_run: true
 -   id: check-absent-migrations
     name: Check absent migrations with manage.py makemigrations --check --dry-run
-    entry: sh -c 'python `find . -name "manage.py"` makemigrations --check --dry-run'
+    entry: hooks/run_manage_py.sh makemigrations --check --dry-run
     pass_filenames: false
-    language: system
+    language: script
     always_run: true
 -   id: po-location-format
     name: Changes location format for .po files
